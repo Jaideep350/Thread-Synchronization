@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thread Synchronization Visualizer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="glass-panel header">
+            <h1>Thread Synchronization Visualizer</h1>
+            <p>Interactive OS concepts demonstration</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Left Panel: Controls -->
+            <aside class="glass-panel controls-panel">
+                <h2>Controls</h2>
+                
+                <div class="control-group">
+                    <label for="algorithm">Algorithm:</label>
+                    <select id="algorithm">
+                        <option value="mutex">Mutex Lock (1 at a time)</option>
+                        <option value="semaphore">Semaphore (Capacity: 2)</option>
+                        <option value="monitor">Monitor (Condition Var)</option>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <label for="num-threads">Number of Threads: <span id="thread-count-val">5</span></label>
+                    <input type="range" id="num-threads" min="1" max="10" value="5">
+                </div>
+
+                <div class="control-group">
+                    <label for="speed">Animation Speed:</label>
+                    <input type="range" id="speed" min="1" max="10" value="5">
+                </div>
+
+                <div class="button-group">
+                    <button id="btn-start" class="btn primary">Start</button>
+                    <button id="btn-pause" class="btn warning" disabled>Pause</button>
+                    <button id="btn-reset" class="btn danger">Reset</button>
+                </div>
+
+                <div class="explanation-box">
+                    <h3>What is this?</h3>
+                    <p id="explanation-text">
+                        <strong>Mutex Lock:</strong> Ensures only one thread can access the critical section at a time. Other threads must wait until the lock is released.
+                    </p>
+                </div>
+            </aside>
+
+            <!-- Center Panel: Visualization -->
+            <main class="glass-panel visualization-panel">
+                <h2>Visualization</h2>
+                
+                <div class="visual-area">
+                    <div class="queue-area">
+                        <h3>Waiting Queue</h3>
+                        <div id="waiting-queue" class="thread-container">
+                            <!-- Threads waiting will appear here -->
+                        </div>
+                    </div>
+
+                    <div class="critical-section-area">
+                        <div class="critical-section-box">
+                            <h3>Critical Section</h3>
+                            <div id="critical-section" class="thread-container">
+                                <!-- Threads running will appear here -->
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="completed-area">
+                        <h3>Completed</h3>
+                        <div id="completed-queue" class="thread-container">
+                            <!-- Completed threads will appear here -->
+                        </div>
+                    </div>
+                </div>
+            </main>
+
+            <!-- Right Panel: Logs -->
+            <aside class="glass-panel logs-panel">
+                <h2>Real-time Logs</h2>
+                <div id="log-container" class="log-container">
+                    <!-- Log entries will be appended here -->
+                </div>
+            </aside>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
